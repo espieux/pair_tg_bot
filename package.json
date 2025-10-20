@@ -1,0 +1,30 @@
+{
+    "name": "bsc-pair-watcher",
+    "version": "2.0.0",
+    "description": "Advanced BSC pair creation monitor with multi-DEX coverage",
+    "type": "module",
+    "main": "src/index.js",
+    "scripts": {
+      "start": "node src/index.js",
+      "test": "node scripts/test.js",
+      "dev": "node --watch src/index.js",
+      "build": "echo 'No build step required for Node.js'",
+      "lint": "echo 'Add linting configuration if needed'"
+    },
+    "keywords": ["bsc", "defi", "pancakeswap", "telegram", "bot", "monitoring", "dex", "pairs"],
+    "dependencies": {
+      "dotenv": "^16.4.5",
+      "ethers": "^6.13.1",
+      "node-fetch": "^3.3.2"
+    },
+    "engines": {
+      "node": ">=18.0.0"
+    },
+    "repository": {
+      "type": "git",
+      "url": "git+https://github.com/yourusername/bsc-pair-watcher.git"
+    },
+    "author": "Your Name",
+    "license": "MIT"
+  }
+  
