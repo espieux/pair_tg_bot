@@ -3,6 +3,31 @@
 export const PAIR_CREATED_ABI = 'event PairCreated(address indexed token0, address indexed token1, address pair, uint)';
 export const POOL_CREATED_ABI = 'event PoolCreated(address indexed token0, address indexed token1, uint24 indexed fee, int24 tickSpacing, address pool)';
 
+// Factory contract ABIs for querying existing pairs/pools
+export const V2_FACTORY_ABI = [
+  'function allPairsLength() external view returns (uint)',
+  'function allPairs(uint) external view returns (address)',
+  'function getPair(address, address) external view returns (address)'
+];
+
+export const V3_FACTORY_ABI = [
+  'function getPool(address, address, uint24) external view returns (address)'
+];
+
+// Pair/Pool contract ABIs for getting token information
+export const V2_PAIR_ABI = [
+  'function token0() external view returns (address)',
+  'function token1() external view returns (address)',
+  'function getReserves() external view returns (uint112, uint112, uint32)'
+];
+
+export const V3_POOL_ABI = [
+  'function token0() external view returns (address)',
+  'function token1() external view returns (address)',
+  'function fee() external view returns (uint24)',
+  'function liquidity() external view returns (uint128)'
+];
+
 // BSC WebSocket providers (for fallback/redundancy)
 export const BSC_WSS_PROVIDERS = [
   'wss://bsc-ws-node.nariox.org:443/ws',

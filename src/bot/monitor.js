@@ -34,7 +34,7 @@ export class BSCPairMonitor {
       
       // Send startup notification if enabled
       if (CONFIG_WITH_COUNTS.NOTIFICATION_SETTINGS.SEND_STARTUP_NOTIFICATION) {
-        await sendStartupNotification(this.tokenAddress);
+        await sendStartupNotification(this.tokenAddress, this.provider);
       }
       
       this.isRunning = true;
