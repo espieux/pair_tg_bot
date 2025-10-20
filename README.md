@@ -2,33 +2,9 @@
 
 An advanced Telegram bot that monitors pair and pool creations across multiple DEXs on BSC (Binance Smart Chain) for comprehensive coverage of your token's liquidity deployment.
 
-## 📁 Project Structure
-
-```
-piggy_tg_bot/
-├── src/                    # Source code
-│   ├── bot/               # Bot logic
-│   │   ├── monitor.js     # Main monitoring class
-│   │   ├── notifications.js # Telegram notifications
-│   │   └── listeners.js    # Event listeners
-│   ├── config/            # Configuration
-│   │   ├── settings.js    # Main settings
-│   │   ├── dex-factories.js # DEX factory addresses
-│   │   └── index.js       # Config exports
-│   ├── utils/             # Utilities
-│   │   ├── constants.js    # Constants and ABIs
-│   │   └── helpers.js      # Helper functions
-│   └── index.js           # Main entry point
-├── scripts/               # Scripts
-│   └── test.js            # Test script
-├── docs/                  # Documentation
-│   └── README.md          # Detailed documentation
-├── .env.example          # Environment template
-├── package.json           # Dependencies and scripts
-└── README.md             # This file
-```
-
 ## 🚀 Quick Start
+
+### Option 1: Local Development
 
 1. **Install dependencies:**
 ```bash
@@ -46,57 +22,62 @@ cp .env.example .env
 npm start
 ```
 
-4. **Test notifications:**
+### Option 2: Docker Deployment
+
+1. **Build Docker image:**
 ```bash
-npm test
+docker build -t pair-tg-bot .
 ```
+
+2. **Run with Docker:**
+```bash
+docker run -d \
+  --name pair-tg-bot \
+  --restart=always \
+  --env-file .env \
+  pair-tg-bot
+```
+
+3. **Check logs:**
+```bash
+docker logs -f pair-tg-bot
+```
+
+### Option 3: Production Deployment (Oracle Cloud/VPS)
+
+For production deployment on Oracle Cloud or any VPS, see [DEPLOYMENT.md](DEPLOYMENT.md) for complete instructions with secure secret management.
 
 ## ⚙️ Configuration
 
-The bot is highly configurable through the `src/config/` directory:
-
-- **`settings.js`** - Main configuration options
-- **`dex-factories.js`** - DEX factory addresses and enable/disable settings
-- **`.env`** - Environment variables (see `.env.example`)
+Required environment variables (see `.env.example`):
+- `BSC_WSS` - BSC WebSocket endpoint
+- `TELEGRAM_BOT_TOKEN` - Your Telegram bot token
+- `TELEGRAM_CHAT_ID` - Target chat ID
+- `TOKEN_ADDRESS` - Token address to monitor
 
 ## 📊 Monitored DEXs
 
-### V2 Factories (Traditional AMM)
-- PancakeSwap v2, ApeSwap, Biswap, MDEX, BakerySwap
-- JulSwap, BurgerSwap, Nerve Finance, WaultSwap
-- Ellipsis Finance, Venus Protocol
+**V2 Factories:** PancakeSwap v2, ApeSwap, Biswap, MDEX, BakerySwap, JulSwap, BurgerSwap, Nerve Finance, WaultSwap, Ellipsis Finance, Venus Protocol
 
-### V3 Factories (Concentrated Liquidity)
-- PancakeSwap v3
+**V3 Factories:** PancakeSwap v3
 
 ## 🔧 Available Scripts
 
 - `npm start` - Start the monitoring bot
 - `npm test` - Send test notification
 - `npm run dev` - Start with auto-reload
-- `npm run build` - No build step required
-- `npm run lint` - Add linting if needed
 
 ## 📱 Features
 
 - **Real-time monitoring** across 12+ DEX factories
 - **Rich notifications** with DEX identification and links
 - **Automatic reconnection** with error handling
-- **Startup/shutdown notifications**
-- **Modular architecture** for easy maintenance
-- **Comprehensive configuration** options
-
-## 🛡️ Reliability
-
-- Automatic WebSocket reconnection
-- Graceful error handling
-- Connection monitoring with alerts
-- Graceful shutdown handling
-- Environment validation
+- **Docker support** for easy deployment
+- **Production-ready** with secure secret management
 
 ## 📖 Documentation
 
-For detailed documentation, see [`docs/README.md`](docs/README.md).
+For detailed technical documentation, configuration options, and troubleshooting, see [`docs/README.md`](docs/README.md).
 
 ## 🔗 Links
 
