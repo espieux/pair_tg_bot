@@ -3,7 +3,7 @@
 import fetch from 'node-fetch';
 import { CONFIG_WITH_COUNTS } from '../config/index.js';
 import { createBSCScanLink } from '../utils/helpers.js';
-import { queryExistingPools, formatPoolsSummary } from '../utils/poolQueries.js';
+import { formatPoolsSummary } from '../utils/poolQueries.js';
 
 const TELEGRAM_URL = `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`;
 const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
@@ -29,38 +29,26 @@ export async function notify(text) {
 }
 
 /**
- * Send startup notification with existing pools summary
+ * Send startup notification
  * @param {string} tokenAddress - Token address being monitored
- * @param {Object} provider - Ethers provider instance for querying existing pools
+ * @param {Object} existingPools - Existing pools data from queryExistingPools
  */
-export async function sendStartupNotification(tokenAddress, provider) {
+export async function sendStartupNotification(tokenAddress, existingPools) {
   const { v2, v3, total } = CONFIG_WITH_COUNTS.FACTORY_COUNTS;
   
-  let startupMsg = `🚀 **BSC Pair Monitor Started**
+  const startupMsg = `🚀 **BSC Pair Monitor Started**
 
 🎯 Monitoring token: \`${tokenAddress}\`
 📊 Total factories: ${total}
    • V2 factories: ${v2}
    • V3 factories: ${v3}
 
+${formatPoolsSummary(existingPools, tokenAddress)}
+
 ✅ Bot is now actively monitoring for new pair/pool creations
 🔗 WebSocket connected to BSC mainnet
 
 *Bot started at: ${new Date().toLocaleString()}*`;
-
-  // Query existing pools if provider is available
-  if (provider) {
-    try {
-      console.log('🔍 Querying existing pools for startup summary...');
-      const existingPools = await queryExistingPools(provider, tokenAddress);
-      const poolsSummary = formatPoolsSummary(existingPools, tokenAddress);
-      
-      startupMsg += `\n\n${poolsSummary}`;
-    } catch (error) {
-      console.warn('⚠️ Failed to query existing pools for startup notification:', error.message);
-      startupMsg += `\n\n⚠️ Could not retrieve existing pools summary`;
-    }
-  }
 
   console.log('📤 Sending startup notification...');
   await notify(startupMsg);
